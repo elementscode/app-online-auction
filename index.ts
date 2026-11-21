@@ -1,4 +1,4 @@
-import { App, getEnv } from "@elements/app";
+import { App, env } from "@elements/app";
 import config from "#config";
 import home from "#app/pages/home";
 import lot from "#app/pages/lot";
@@ -16,7 +16,7 @@ import servePhoto from "#app/routes/photos";
 import { CloseLotsJob } from "#app/jobs/close-lots";
 import { stripeConfigured } from "#app/shared/stripe";
 
-if (getEnv() === "production" && !stripeConfigured()) {
+if (env() === "production" && !stripeConfigured()) {
   throw new Error("STRIPE_SECRET_KEY is required in production.");
 }
 
