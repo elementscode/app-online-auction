@@ -1,4 +1,4 @@
-import { getAppUrl, sql, tx } from "@elements/app";
+import { getAppUrl, db } from "@elements/app";
 import { stripe, testCheckout } from "#app/shared/stripe";
 import { ensureWebhook } from "#app/shared/stripe-webhook";
 
@@ -15,7 +15,7 @@ export interface Owed {
  * the row, never from the browser.
  */
 export function owedLot(lotId: string, userId: string): Owed | undefined {
-  return sql<Owed>(`
+  return db.query<Owed>`
     select l.id, l.number, l.title, l.currentBid, u.email
       from lots l
       join users u on u.id = l.winnerId
@@ -23,7 +23,7 @@ export function owedLot(lotId: string, userId: string): Owed | undefined {
        and l.winnerId = ${userId}
        and l.status = 'closed'
        and l.paymentStatus = 'unpaid'
-  `).first();
+  `.first();
 }
 
 /** Returns the url to send the winner to: Stripe, or the test checkout. */
@@ -79,17 +79,17 @@ export async function fulfillCheckout(sessionId: string): Promise<string | null>
  * results update on every open screen.
  */
 export function recordPayment(sessionId: string, lotId: string, userId: string, amountTotal: number, currency: string) {
-  tx(() => {
-    sql(`
+  db.tx(() => {
+    db.query`
       insert into payments (stripeSessionId, lotId, userId, amountTotal, currency)
       values (${sessionId}, ${lotId}, ${userId}, ${amountTotal}, ${currency})
       on conflict (stripeSessionId) do nothing
-    `);
+    `;
 
-    sql(`
+    db.query`
       update lots set paymentStatus = 'paid', paidAt = now()
        where id = ${lotId}
          and paymentStatus = 'unpaid'
-    `);
+    `;
   });
 }

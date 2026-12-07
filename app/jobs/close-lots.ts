@@ -1,4 +1,4 @@
-import { Job, sql, tx } from "@elements/app";
+import { Job, db } from "@elements/app";
 import { SendWonEmailJob } from "#app/jobs/send-won-email";
 
 export interface CloseLotsJobFields {}
@@ -10,8 +10,8 @@ export interface CloseLotsJobFields {}
  */
 export class CloseLotsJob extends Job<CloseLotsJobFields> {
   run() {
-    tx(() => {
-      let closed = sql<{ id: string; winnerId: string | null }>(`
+    db.tx(() => {
+      let closed = db.query<{ id: string; winnerId: string | null }>`
         update lots
            set status = 'closed',
                closedAt = now(),
@@ -20,7 +20,7 @@ export class CloseLotsJob extends Job<CloseLotsJobFields> {
          where status = 'open'
            and closesAt <= now()
         returning id, winnerId
-      `).all();
+      `.all();
 
       for (let lot of closed) {
         if (lot.winnerId) {

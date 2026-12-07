@@ -1,4 +1,4 @@
-import { test, assert, equal, sql, File, ValidationError, ForbiddenError } from "@elements/app";
+import { test, assert, equal, File, ValidationError, ForbiddenError, db } from "@elements/app";
 import { createLot } from "./template";
 import { thrown, makeUser, loginAs } from "#app/shared/testing";
 
@@ -26,9 +26,9 @@ test("createLot", async () => {
 
     let id = createLot(lot());
 
-    let row = sql<{ title: string; photos: number }>(`
+    let row = db.query<{ title: string; photos: number }>`
       select title, (select count(*)::int from lotPhotos where lotId = ${id}) as photos from lots where id = ${id}
-    `).firstOrThrow();
+    `.firstOrThrow();
     equal(row.title, "Pottery class");
     equal(row.photos, 1);
   });

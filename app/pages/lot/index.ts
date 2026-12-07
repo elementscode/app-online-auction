@@ -1,11 +1,11 @@
-import { Request, Response, NotFoundError, session, sql } from "@elements/app";
+import { Request, Response, NotFoundError, session, db } from "@elements/app";
 import { lots, bids, watches } from "#app/shared/services/lots";
 import html from "./template";
 
 export default function route(req: Request, res: Response) {
   let lotId = req.params.id;
 
-  if (!/^[0-9a-f-]{36}$/.test(lotId) || sql(`select 1 from lots where id = ${lotId}`).empty()) {
+  if (!/^[0-9a-f-]{36}$/.test(lotId) || db.query`select 1 from lots where id = ${lotId}`.empty()) {
     throw new NotFoundError("That lot doesn't exist.");
   }
 

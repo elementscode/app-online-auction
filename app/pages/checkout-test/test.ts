@@ -1,4 +1,4 @@
-import { test, assert, equal, sql, ForbiddenError, NotFoundError } from "@elements/app";
+import { test, assert, equal, ForbiddenError, NotFoundError, db } from "@elements/app";
 import { CloseLotsJob } from "#app/jobs/close-lots";
 import { placeBid, lots } from "#app/shared/services/lots";
 import { owedLot, recordPayment, startCheckout } from "#app/shared/checkout";
@@ -12,16 +12,16 @@ function wonLot(): { lot: string; ada: string } {
   let ada = makeUser("Ada Lovelace");
   loginAs(ada);
   placeBid(lot, 150);
-  sql(`update lots set closesAt = now() - interval '1 second' where id = ${lot}`);
+  db.query`update lots set closesAt = now() - interval '1 second' where id = ${lot}`;
   new CloseLotsJob({}).run();
 
   return { lot, ada };
 }
 
 function paymentsFor(lotId: string) {
-  return sql<{ stripeSessionId: string; userId: string; amountTotal: number; currency: string }>(`
+  return db.query<{ stripeSessionId: string; userId: string; amountTotal: number; currency: string }>`
     select stripeSessionId, userId, amountTotal, currency from payments where lotId = ${lotId}
-  `).all();
+  `.all();
 }
 
 // Tests run against the environment's config: development without a key has

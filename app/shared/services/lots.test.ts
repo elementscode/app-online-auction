@@ -1,4 +1,4 @@
-import { test, assert, equal, sql, ValidationError } from "@elements/app";
+import { test, assert, equal, ValidationError, db } from "@elements/app";
 import { placeBid, lots, bids } from "#app/shared/services/lots";
 import { thrown, makeUser, loginAs, makeLot, lotState } from "#app/shared/testing";
 
@@ -74,13 +74,13 @@ test("placeBid", async () => {
     loginAs(makeUser("Grace Hopper"));
     placeBid(lot, 110);
 
-    let watching = sql(`select 1 from watches where lotId = ${lot} and userId = ${ada}`).empty();
+    let watching = db.query`select 1 from watches where lotId = ${lot} and userId = ${ada}`.empty();
     assert(!watching, "ada watches the lot she bid on");
 
-    let queued = sql<{ n: number }>(`
+    let queued = db.query<{ n: number }>`
       select count(*)::int as n from elements.jobs
        where path like '%send-outbid-email%' and fields ->> 'userId' = ${ada}
-    `).firstOrThrow().n;
+    `.firstOrThrow().n;
     equal(queued, 1);
   });
 
@@ -95,7 +95,7 @@ test("placeBid", async () => {
 test("views", async () => {
   test("lots carry photos and a short bidder name", async () => {
     let lot = makeLot();
-    sql(`insert into lotPhotos (lotId, name, contentType, asset) values (${lot}, 'watch-1.jpg', 'image/jpeg', 'watch-1')`);
+    db.query`insert into lotPhotos (lotId, name, contentType, asset) values (${lot}, 'watch-1.jpg', 'image/jpeg', 'watch-1')`;
     loginAs(makeUser("Ada Lovelace"));
     placeBid(lot, 100);
 

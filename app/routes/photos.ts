@@ -1,4 +1,4 @@
-import { Request, Response, sql } from "@elements/app";
+import { Request, Response, db } from "@elements/app";
 
 interface Photo {
   contentType: string;
@@ -11,10 +11,10 @@ const YEAR = 31536000;
 
 /** Uploaded lot photos. The hash in the path makes them safe to cache forever. */
 export default function servePhoto(req: Request, res: Response) {
-  let photo = sql<Photo>(`
+  let photo = db.query<Photo>`
     select contentType, hash, data from lotPhotos
      where id = ${req.params.id} and data is not null
-  `).firstOrThrow();
+  `.firstOrThrow();
 
   if (req.params.hash !== photo.hash || !INLINE.has(photo.contentType)) {
     res.status(404);

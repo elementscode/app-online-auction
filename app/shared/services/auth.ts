@@ -1,4 +1,4 @@
-import { sql, session, AuthError, ForbiddenError, SqlError } from "@elements/app";
+import { session, AuthError, ForbiddenError, SqlError, db } from "@elements/app";
 
 interface User {
   id: string;
@@ -29,11 +29,11 @@ export function signin(email: string, password: string) {
     throw new AuthError("Enter your email and password.");
   }
 
-  let user = sql<User>(`
+  let user = db.query<User>`
     select id, email, name, role from users
      where email = ${address}
        and passwordHash = crypt(${password}, passwordHash)
-  `).first();
+  `.first();
 
   if (!user) {
     throw new AuthError("That email and password don't match an account.");
@@ -62,11 +62,11 @@ export function signup(name: string, email: string, password: string) {
   let user: User;
 
   try {
-    user = sql<User>(`
+    user = db.query<User>`
       insert into users (email, name, passwordHash)
       values (${address}, ${displayName}, crypt(${password}, genSalt('bf', 12)))
       returning id, email, name, role
-    `).firstOrThrow();
+    `.firstOrThrow();
   } catch (err) {
     if (err instanceof SqlError) {
       throw new AuthError("That email is already registered. Sign in instead.");
@@ -84,7 +84,7 @@ export function signout() {
 }
 
 export function isUserAdmin(userId: string): boolean {
-  return !sql(`select 1 from users where id = ${userId} and role = 'admin'`).empty();
+  return !db.query`select 1 from users where id = ${userId} and role = 'admin'`.empty();
 }
 
 export function isUserAdminOrThrow() {

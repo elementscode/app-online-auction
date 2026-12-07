@@ -1,4 +1,4 @@
-import { Job, email, sql } from "@elements/app";
+import { Job, email, db } from "@elements/app";
 import OutbidEmail from "#app/emails/outbid";
 import { closeTime, money } from "#app/shared/lot";
 
@@ -28,7 +28,7 @@ export class SendOutbidEmailJob extends Job<SendOutbidEmailJobFields> {
   run() {
     let { lotId, userId, amount } = this.fields;
 
-    let row = sql<Outbid>(`
+    let row = db.query<Outbid>`
       select u.email, u.name, l.number, l.title, l.currentBid, l.increment, l.closesAt
         from lots l
         join watches w on w.lotId = l.id and w.userId = ${userId}
@@ -36,7 +36,7 @@ export class SendOutbidEmailJob extends Job<SendOutbidEmailJobFields> {
        where l.id = ${lotId}
          and l.status = 'open'
          and l.topBidderId is distinct from ${userId}
-    `).first();
+    `.first();
 
     if (!row) {
       return;

@@ -1,5 +1,5 @@
 import "./style.css";
-import { File, FieldErrors, ValidationError, redirect, sql, tx } from "@elements/app";
+import { File, FieldErrors, ValidationError, redirect, db } from "@elements/app";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 import { SiteHeader } from "#app/shared/templates/site-header";
 import { isUserAdminOrThrow } from "#app/shared/services/auth";
@@ -69,18 +69,18 @@ export function createLot(lot: NewLot): string {
     throw new ValidationError(errors);
   }
 
-  return tx(() => {
-    let row = sql<{ id: string }>(`
+  return db.tx(() => {
+    let row = db.query<{ id: string }>`
       insert into lots (title, description, startingBid, increment, closesAt)
            values (${lot.title.trim()}, ${lot.description.trim()}, ${lot.startingBid}, ${lot.increment}, ${lot.closesAt})
       returning id
-    `).firstOrThrow();
+    `.firstOrThrow();
 
     lot.photos.forEach((f, i) => {
-      sql(`
+      db.query`
         insert into lotPhotos (lotId, position, name, contentType, data)
              values (${row.id}, ${i}, ${f.name}, ${f.contentType}, ${f.data})
-      `);
+      `;
     });
 
     return row.id;

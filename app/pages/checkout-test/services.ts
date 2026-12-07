@@ -1,4 +1,4 @@
-import { ForbiddenError, NotFoundError, session, sql } from "@elements/app";
+import { ForbiddenError, NotFoundError, session, db } from "@elements/app";
 import { recordPayment } from "#app/shared/checkout";
 import { testCheckout } from "#app/shared/stripe";
 
@@ -21,7 +21,7 @@ export function loadTestCheckoutLot(lotId: string): TestCheckoutLot {
   }
 
   let userId = session.getOrThrow("userId");
-  let lot = sql<TestCheckoutLot>(`
+  let lot = db.query<TestCheckoutLot>`
     select l.id, l.number, l.title, l.currentBid as amount, l.bidCount,
            (select case when p.asset is not null then 'seed:' || p.asset
                         else '/photos/' || p.id || '/' || p.hash end
@@ -34,7 +34,7 @@ export function loadTestCheckoutLot(lotId: string): TestCheckoutLot {
        and l.winnerId = ${userId}
        and l.status = 'closed'
        and l.paymentStatus = 'unpaid'
-  `).first();
+  `.first();
 
   if (!lot) {
     throw new NotFoundError("There is nothing to pay for this lot.");

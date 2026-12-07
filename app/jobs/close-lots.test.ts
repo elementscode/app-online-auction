@@ -1,4 +1,4 @@
-import { test, assert, equal, sql } from "@elements/app";
+import { test, assert, equal, db } from "@elements/app";
 import { CloseLotsJob } from "#app/jobs/close-lots";
 import { placeBid } from "#app/shared/services/lots";
 import { makeUser, loginAs, makeLot, lotState } from "#app/shared/testing";
@@ -9,7 +9,7 @@ test("CloseLotsJob", async () => {
     let ada = makeUser("Ada Lovelace");
     loginAs(ada);
     placeBid(lot, 100);
-    sql(`update lots set closesAt = now() - interval '1 second' where id = ${lot}`);
+    db.query`update lots set closesAt = now() - interval '1 second' where id = ${lot}`;
 
     new CloseLotsJob({}).run();
 
@@ -18,10 +18,10 @@ test("CloseLotsJob", async () => {
     equal(s.winnerId, ada);
     equal(s.paymentStatus, "unpaid");
 
-    let queued = sql<{ n: number }>(`
+    let queued = db.query<{ n: number }>`
       select count(*)::int as n from elements.jobs
        where path like '%send-won-email%' and fields ->> 'lotId' = ${lot}
-    `).firstOrThrow().n;
+    `.firstOrThrow().n;
     equal(queued, 1);
   });
 

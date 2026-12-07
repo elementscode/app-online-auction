@@ -1,4 +1,4 @@
-import { Request, Response, redirect, session, sql } from "@elements/app";
+import { Request, Response, redirect, session, db } from "@elements/app";
 import { safeNext } from "#app/shared/services/auth";
 import html, { DemoLogin } from "./template";
 
@@ -11,13 +11,13 @@ export default function route(req: Request, res: Response) {
   }
 
   // The seeded accounts, so a visitor can sign in without signing up.
-  let demoLogins = sql<DemoLogin>(`
+  let demoLogins = db.query<DemoLogin>`
     select email, name, role::text as role,
            case when role = 'admin' then 'admin-pass' else 'bidder-pass' end as password
       from users
      where email like '%@gavelrush.test'
      order by role = 'admin' desc, name
-  `).all();
+  `.all();
 
   return new html({ next, demoLogins });
 }

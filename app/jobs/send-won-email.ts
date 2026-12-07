@@ -1,4 +1,4 @@
-import { Job, email, sql } from "@elements/app";
+import { Job, email, db } from "@elements/app";
 import WonEmail from "#app/emails/won";
 import { money } from "#app/shared/lot";
 
@@ -21,13 +21,13 @@ export class SendWonEmailJob extends Job<SendWonEmailJobFields> {
   run() {
     let { lotId } = this.fields;
 
-    let row = sql<Won>(`
+    let row = db.query<Won>`
       select u.email, u.name, l.number, l.title, l.currentBid
         from lots l
         join users u on u.id = l.winnerId
        where l.id = ${lotId}
          and l.status = 'closed'
-    `).first();
+    `.first();
 
     if (!row) {
       return;

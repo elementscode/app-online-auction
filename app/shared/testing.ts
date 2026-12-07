@@ -1,4 +1,4 @@
-import { sql, session } from "@elements/app";
+import { session, db } from "@elements/app";
 
 /** Runs fn and resolves to what it threw, or null when it did not throw. */
 export async function thrown(fn: () => unknown): Promise<any> {
@@ -16,15 +16,15 @@ export function makeUser(name: string, role: "bidder" | "admin" = "bidder"): str
   // inserting the same email block each other on the unique index.
   let email = `${name.toLowerCase().replace(/\s+/g, ".")}.${crypto.randomUUID().slice(0, 8)}@test.example`;
 
-  return sql<{ id: string }>(`
+  return db.query<{ id: string }>`
     insert into users (email, name, role, passwordHash)
     values (${email}, ${name}, ${role}::userRole, crypt('password1', genSalt('bf', 4)))
     returning id
-  `).firstOrThrow().id;
+  `.firstOrThrow().id;
 }
 
 export function loginAs(userId: string) {
-  let u = sql<{ name: string; role: "bidder" | "admin" }>(`select name, role from users where id = ${userId}`).firstOrThrow();
+  let u = db.query<{ name: string; role: "bidder" | "admin" }>`select name, role from users where id = ${userId}`.firstOrThrow();
 
   session.login({ userId, userName: u.name, role: u.role });
 }
@@ -32,17 +32,17 @@ export function loginAs(userId: string) {
 export function makeLot(opts: { startingBid?: number; increment?: number; closesInSeconds?: number } = {}): string {
   let seconds = opts.closesInSeconds ?? 3600;
 
-  return sql<{ id: string }>(`
+  return db.query<{ id: string }>`
     insert into lots (title, description, startingBid, increment, closesAt)
     values ('Test lot', 'A lot for tests', ${opts.startingBid ?? 100}, ${opts.increment ?? 10}, now() + ${seconds} * interval '1 second')
     returning id
-  `).firstOrThrow().id;
+  `.firstOrThrow().id;
 }
 
 export function lotState(lotId: string) {
-  return sql<{ currentBid: number | null; bidCount: number; topBidderId: string | null; msLeft: number; status: string; winnerId: string | null; paymentStatus: string }>(`
+  return db.query<{ currentBid: number | null; bidCount: number; topBidderId: string | null; msLeft: number; status: string; winnerId: string | null; paymentStatus: string }>`
     select currentBid, bidCount, topBidderId, status, winnerId, paymentStatus,
            extract(epoch from (closesAt - now())) * 1000 as msLeft
       from lots where id = ${lotId}
-  `).firstOrThrow();
+  `.firstOrThrow();
 }
