@@ -1,12 +1,10 @@
 ![A live online auction with outbid emails, built by Claude Code on Elements: the lots grid with photos, current bids, countdowns and one lot closing in minutes, above the running total bid.](https://elements.dev/demos/01a0f446-8df0-7740-8f04-4a1ad444930e/poster?v=de3e5a1f2dd7)
 
-# A live online auction with outbid emails, built by Claude Code on Elements
+# Build your own online auction site
 
-> Gavelrush is a full-stack app built with Claude Code on Elements.
+This repo is an finished online auction site, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
 
-Lots with photos and countdowns, bids at a set increment, late bids that extend the close, outbid emails, and pay-by-card links.
-
-Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want. The [demo page](https://elements.dev/demos/01a0f446-8df0-7740-8f04-4a1ad444930e) has the prompt that built this app.
+Lots with photos and countdowns, bids at a set increment, late bids that extend the close, outbid emails, and pay-by-card links. The [demo page](https://elements.dev/demos/01a0f446-8df0-7740-8f04-4a1ad444930e) has the prompt that built this app. The source is MIT licensed.
 
 ## Run it on your machine
 
