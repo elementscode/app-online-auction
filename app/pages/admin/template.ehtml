@@ -46,7 +46,7 @@ function totals(lots: LiveView<LotRow>): Totals {
   private clock: Clock = { now: +serverNow, skew: 0 },
 ) oninit={() => startClock(clock, serverNow)}>
   <head>
-    <title>Results · gavelrush</title>
+    <title>Results · Online Auction</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

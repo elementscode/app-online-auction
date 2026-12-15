@@ -32,7 +32,7 @@ async function onPay(state: PayState, lotId: string) {
   private pay: PayState = { busy: false, error: "" },
 )>
   <head>
-    <title>{`Checkout · Lot ${lot.number} · gavelrush`}</title>
+    <title>{`Checkout · Lot ${lot.number} · Online Auction`}</title>
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
@@ -46,7 +46,7 @@ async function onPay(state: PayState, lotId: string) {
             <a class="checkout-back link-muted" href={`/lots/${lot.id}`}>← Back to the lot</a>
 
             <div class="stack is-xs">
-              <span class="checkout-label">Pay gavelrush</span>
+              <span class="checkout-label">Pay Online Auction</span>
               <span class="checkout-total">{money(lot.amount)}</span>
             </div>
 

@@ -108,7 +108,7 @@ function ago(date: Date, now: number): string {
   private form: BidForm = { amount: "", error: "", placing: false },
 ) oninit={() => startClock(clock, serverNow)}>
   <head>
-    <title>{`Lot ${lotOf(lots, lotId).number}: ${lotOf(lots, lotId).title} · gavelrush`}</title>
+    <title>{`Lot ${lotOf(lots, lotId).number}: ${lotOf(lots, lotId).title} · Online Auction`}</title>
     <meta name="description" content={lotOf(lots, lotId).description}>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

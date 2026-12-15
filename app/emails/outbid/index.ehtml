@@ -9,7 +9,7 @@ import "./style.css";
 <html (name: string, lotId: string, lotNumber: number, title: string, amount: string, minimum: string, closes: string)>
   <body class="email outbid">
     <div class="email-wrap">
-      <p class="brand">gavelrush</p>
+      <p class="brand">Online Auction</p>
       <h1>You've been outbid on lot {lotNumber}</h1>
       <p>Hi {name}, someone bid <strong>{amount}</strong> on <strong>{title}</strong>. The next bid is {minimum}, and bidding closes {closes}.</p>
       <p><a class="cta" href={`/lots/${lotId}`}>Bid again</a></p>

@@ -56,7 +56,7 @@ function totalBids(lots: LiveView<LotRow>): number {
   private view: { filter: Filter } = { filter: "all" as Filter },
 ) oninit={() => startClock(clock, serverNow)}>
   <head>
-    <title>gavelrush · Charity auction week</title>
+    <title>Online Auction · Charity auction week</title>
     <meta name="description" content="Bid on lots in the charity's online auction week.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

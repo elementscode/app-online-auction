@@ -31,7 +31,7 @@ function onSubmit(form: SignupForm, next: string) {
   private form: SignupForm = { name: "", email: "", password: "", error: "" },
 )>
   <head>
-    <title>Create an account · gavelrush</title>
+    <title>Create an account · Online Auction</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

@@ -35,7 +35,7 @@
     address: env("ADDRESS", "127.0.0.1"),
   },
   database: {
-    name: "gavelrush",
+    name: "online_auction",
     host: env("DB_HOST", "127.0.0.1"),
     port: env("DB_PORT", 5433),
     user: env("DB_USER", "postgres"),

@@ -143,7 +143,7 @@ function previewUrl(file: File): string {
   },
 )>
   <head>
-    <title>New lot · gavelrush</title>
+    <title>New lot · Online Auction</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

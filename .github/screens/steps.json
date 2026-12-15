@@ -1,0 +1,66 @@
+{
+ "base": "http://localhost:4121",
+ "out": "/Users/cmather/elements/projects/demos/_shots/online-auction",
+ "debugPort": 9421,
+ "steps": [
+  {
+   "goto": "/signin"
+  },
+  {
+   "type": "input[name=email]",
+   "text": "admin@gavelrush.test"
+  },
+  {
+   "type": "input[name=password]",
+   "text": "admin-pass"
+  },
+  {
+   "click": "button[type=submit]"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "goto": "/"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "lots"
+  },
+  {
+   "eval": "[...document.querySelectorAll('.lot-card-title a')].find(a=>a.textContent.includes('Vintage 35mm')).click()"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "lot"
+  },
+  {
+   "goto": "/admin"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "results"
+  },
+  {
+   "goto": "/"
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "eval": "[...document.querySelectorAll('.lot-card-title a')].find(a=>a.textContent.includes('Chef')).click()"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "dinner-lot"
+  }
+ ]
+}

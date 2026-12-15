@@ -47,7 +47,7 @@ function onPick(form: SigninForm, login: DemoLogin) {
   private form: SigninForm = { email: "", password: "", error: "" },
 )>
   <head>
-    <title>Sign in · gavelrush</title>
+    <title>Sign in · Online Auction</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
@@ -75,7 +75,7 @@ function onPick(form: SigninForm, login: DemoLogin) {
 
             <Button type="submit" variant="primary" block>Sign in</Button>
 
-            <p>New to gavelrush? <a href={next === "/" ? "/signup" : `/signup?next=${encodeURIComponent(next)}`}>Create an account</a></p>
+            <p>New to Online Auction? <a href={next === "/" ? "/signup" : `/signup?next=${encodeURIComponent(next)}`}>Create an account</a></p>
           </form>
 
           <Card e:if={demoLogins.length > 0} title="Demo accounts" level={2} size="sm">

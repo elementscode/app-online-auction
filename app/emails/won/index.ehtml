@@ -9,7 +9,7 @@ import "./style.css";
 <html (name: string, lotId: string, lotNumber: number, title: string, amount: string)>
   <body class="email won">
     <div class="email-wrap">
-      <p class="brand">gavelrush</p>
+      <p class="brand">Online Auction</p>
       <h1>You won lot {lotNumber}</h1>
       <p>Congratulations, {name}. Bidding on <strong>{title}</strong> has closed and your bid of <strong>{amount}</strong> is the winner.</p>
       <p>Every dollar goes to the charity. Pay by card to claim your lot:</p>

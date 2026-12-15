@@ -1,0 +1,86 @@
+{
+  "app": "gavelrush",
+  "slug": "online-auction",
+  "name": "Online Auction",
+  "kind": "online auction",
+  "lede": "An open source online auction for a charity or club, with lots with photos, live bidding, outbid and winner emails, and card payment. You customize the online auction with your AI agent as your organization's needs change.",
+  "features": [
+    {
+      "title": "Lots",
+      "text": "Bidders browse every lot as a card with a photo, a countdown and the current bid, and filter by lots closing today, lots they watch and closed lots."
+    },
+    {
+      "title": "Live bidding",
+      "text": "A bidder enters an amount of at least the current bid plus the increment. Everyone looking at the lot sees the new bid and the bid history change."
+    },
+    {
+      "title": "Closing extension",
+      "text": "A bid placed in the last two minutes of a lot adds two minutes to the close time."
+    },
+    {
+      "title": "Watch list",
+      "text": "A bidder watches a lot and gets an email when someone bids over them. A bidder who places a bid watches the lot automatically."
+    },
+    {
+      "title": "Winners and payment",
+      "text": "A job closes each lot at its close time and records the high bidder as the winner. The winner gets an email and pays by card through Stripe Checkout."
+    },
+    {
+      "title": "Results and new lots",
+      "text": "An admin sees the total raised, the amount collected and each lot's winner and payment status, and adds a lot with its photos."
+    }
+  ],
+  "shots": [
+    {
+      "key": "lots",
+      "label": "Lots",
+      "text": "The lots page with the amount bid so far, the number of bids placed and a card for each lot with its photo and countdown."
+    },
+    {
+      "key": "lot",
+      "label": "Lot",
+      "text": "One lot with its photo gallery, the current bid, the time left, the bid form and the bid history."
+    },
+    {
+      "key": "results",
+      "label": "Results",
+      "text": "The admin results page with the totals raised and collected and a table of each lot's status, leading bidder and payment."
+    },
+    {
+      "key": "dinner-lot",
+      "label": "Another lot",
+      "text": "A lot with a higher current bid and a longer time left, with the same bid form and watch button."
+    }
+  ],
+  "requests": [
+    "Add a buy it now price to a lot, so a bidder can end the auction right away by paying that price.",
+    "Let a bidder set a maximum bid, and place the smallest winning bid for them until someone bids over that maximum.",
+    "Send the admin a daily email that lists the lots closing in the next 24 hours and the bid on each."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Lots, bids and watches update on every open lots page, lot page and results page when a bidder places a bid."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Admin and bidder accounts. Only an admin opens the results page and adds a lot."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A cron entry runs every minute to close lots that are past their close time. Jobs send the outbid and winner emails."
+    },
+    {
+      "title": "Email",
+      "text": "The outbid email to the previous high bidder and the winner email with a link to pay."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to place a bid, sign in, sign up and add a lot."
+    },
+    {
+      "title": "File uploads",
+      "text": "An admin uploads photos when adding a lot, and the lot page serves them."
+    }
+  ]
+}
