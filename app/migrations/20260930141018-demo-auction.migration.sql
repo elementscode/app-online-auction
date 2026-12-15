@@ -1,11 +1,11 @@
 -- demo auction: one admin, four bidders, twelve lots
 
 insert into users (email, name, role, passwordHash) values
-  ('admin@gavelrush.test', 'Morgan Reyes', 'admin', crypt('admin-pass', genSalt('bf', 12))),
-  ('ada@gavelrush.test', 'Ada Lovelace', 'bidder', crypt('bidder-pass', genSalt('bf', 12))),
-  ('grace@gavelrush.test', 'Grace Hopper', 'bidder', crypt('bidder-pass', genSalt('bf', 12))),
-  ('alan@gavelrush.test', 'Alan Turing', 'bidder', crypt('bidder-pass', genSalt('bf', 12))),
-  ('katherine@gavelrush.test', 'Katherine Johnson', 'bidder', crypt('bidder-pass', genSalt('bf', 12)));
+  ('admin@example.com', 'Morgan Reyes', 'admin', crypt('admin-pass', genSalt('bf', 12))),
+  ('ada@example.com', 'Ada Lovelace', 'bidder', crypt('bidder-pass', genSalt('bf', 12))),
+  ('grace@example.com', 'Grace Hopper', 'bidder', crypt('bidder-pass', genSalt('bf', 12))),
+  ('alan@example.com', 'Alan Turing', 'bidder', crypt('bidder-pass', genSalt('bf', 12))),
+  ('katherine@example.com', 'Katherine Johnson', 'bidder', crypt('bidder-pass', genSalt('bf', 12)));
 
 insert into lots (number, title, description, startingBid, increment, closesAt) values
   (1, 'Vintage 35mm film camera',
@@ -80,7 +80,7 @@ insert into bids (lotId, userId, amount, createdAt)
       (12, 'grace', 450, 350), (12, 'ada', 475, 300)
     ) as b (lotNumber, who, amount, ago)
     join lots l on l.number = b.lotNumber
-    join users u on u.email = b.who || '@gavelrush.test';
+    join users u on u.email = b.who || '@example.com';
 
 update lots l
    set currentBid = top.amount,
@@ -99,7 +99,7 @@ insert into watches (lotId, userId)
 insert into watches (lotId, userId)
   select l.id, u.id
     from lots l, users u
-   where (l.number, u.email) in ((7, 'ada@gavelrush.test'), (11, 'grace@gavelrush.test'), (11, 'katherine@gavelrush.test'))
+   where (l.number, u.email) in ((7, 'ada@example.com'), (11, 'grace@example.com'), (11, 'katherine@example.com'))
       on conflict do nothing;
 
 select setval(pg_get_serial_sequence('lots', 'number'), (select max(number) from lots));

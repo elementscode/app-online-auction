@@ -15,7 +15,7 @@ export default function route(req: Request, res: Response) {
     select email, name, role::text as role,
            case when role = 'admin' then 'admin-pass' else 'bidder-pass' end as password
       from users
-     where email like '%@gavelrush.test'
+     where email like '%@example.com'
      order by role = 'admin' desc, name
   `.all();
 
